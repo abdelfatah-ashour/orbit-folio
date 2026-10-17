@@ -1,0 +1,133 @@
+/*
+ * Orbit Folio design tokens: the single source for colour, type, spacing,
+ * radii, borders, shadows, motion, focus and interaction states.
+ * `@theme static` exposes every token as a CSS custom property and as a
+ * Tailwind utility (bg-graphite-800, text-ash, rounded-tile, ...).
+ */
+
+@theme static {
+  /* Colour: graphite surfaces, one lime accent */
+  --color-graphite-950: #111215;
+  --color-graphite-900: #18191c; /* page */
+  --color-graphite-850: #1e2024; /* sunken panel */
+  --color-graphite-800: #25272c; /* raised surface */
+  --color-graphite-700: #30333a; /* hover surface */
+  --color-graphite-600: #40444c; /* hairline, decorative only */
+  --color-graphite-400: #7b818b; /* control borders, 4.5:1 on page */
+  --color-fog: #eceee8; /* primary text, 15.0:1 on page */
+  --color-ash: #a9aeb5; /* secondary text, 7.9:1 on page */
+  --color-lime: #d4ff3a; /* the accent, 15.2:1 on page */
+  --color-lime-ink: #131607; /* text on lime, 15.9:1 */
+  --color-signal: #ff9d88; /* error text, 8.7:1 on page */
+
+  /* Type families (next/font variables are set on <html>) */
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, Menlo, monospace;
+
+  /* Type scale: a classic 12 / 14 / 16 / 21 / 24 progression, fluid above */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.45;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.45;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.2;
+  --text-heading: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
+  --text-heading--line-height: 0.98;
+  --text-display: clamp(2rem, 1rem + 3.4vw, 3.6rem);
+  --text-display--line-height: 1.02;
+  --text-mega: clamp(2.6rem, 0.6rem + 7.6vw, 9rem);
+  --text-mega--line-height: 0.9;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 520;
+  --font-weight-bold: 680;
+  --tracking-tight: -0.035em;
+  --tracking-snug: -0.015em;
+  --tracking-mono: 0.01em;
+
+  /* Spacing: Tailwind's 4px base plus named layout steps */
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 0.4rem + 2.4vw, 2.75rem);
+  --spacing-stack: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  --spacing-section: clamp(5rem, 3rem + 7vw, 10rem);
+  --spacing-header: 4.5rem;
+
+  /* Radii: sharp for chrome, soft for covers, pill for toggles */
+  --radius-hard: 2px;
+  --radius-tile: 6px;
+  --radius-panel: 14px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-tile: 0 28px 50px -28px rgb(0 0 0 / 0.85);
+  --shadow-panel: 0 40px 120px -30px rgb(0 0 0 / 0.9);
+
+  /* Motion */
+  --ease-orbit: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 56.25rem;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Borders */
+  --border-hairline: 1px solid var(--color-graphite-600);
+  --border-control: 1px solid var(--color-graphite-400);
+  --border-accent: 1px solid var(--color-lime);
+
+  /* Durations (zeroed under reduced motion below) */
+  --duration-instant: 90ms;
+  --duration-quick: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 720ms;
+
+  /* Focus ring */
+  --focus-ring-color: var(--color-lime);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
+
+  /* Interaction states */
+  --state-hover-surface: var(--color-graphite-700);
+  --state-hover-text: var(--color-fog);
+  --state-hover-border: var(--color-fog);
+  --state-press-scale: 0.97;
+  --state-selected-surface: var(--color-lime);
+  --state-selected-text: var(--color-lime-ink);
+  --state-disabled-opacity: 0.4;
+  --state-loading-opacity: 0.6;
+  --state-success-text: var(--color-lime);
+  --state-error-text: var(--color-signal);
+  --state-empty-border: 1px dashed var(--color-graphite-400);
+  --state-empty-surface: var(--color-graphite-850);
+
+  /* Orbit geometry */
+  --orbit-rx: min(36vw, 34rem);
+  --orbit-ry: min(11vw, 9.5rem);
+  --orbit-tile: clamp(9.5rem, 17vw, 16rem);
+}
+
+@media (max-width: 56.24rem) {
+  :root {
+    --orbit-rx: 38vw;
+    --orbit-ry: 20vw;
+    --orbit-tile: 42vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-quick: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
